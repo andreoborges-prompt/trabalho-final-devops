@@ -1,0 +1,26 @@
+services:
+  redis:
+    image: redis:latest
+    container_name: redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis-data:/data
+    networks:
+      - devops
+    restart: always
+  node-app:
+    build: .
+    container_name: node-app
+    ports:
+      - "8080:8081"
+    depends_on:
+      - redis
+    networks:
+      - devops
+    restart: always
+networks:
+  devops:
+    driver: bridge
+volumes:
+  redis-data:

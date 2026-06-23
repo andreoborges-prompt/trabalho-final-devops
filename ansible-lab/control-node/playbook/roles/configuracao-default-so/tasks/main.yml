@@ -1,0 +1,16 @@
+- name: upgrade de todos os pacotes do SO 
+  dnf:
+    name: '*'
+    state: latest
+- name: instacao do git client
+  dnf: 
+    name: git
+    state: present
+- name: Instalar dependencia PyMySQL
+  dnf:
+    name: python3-PyMySQL
+    state: present
+- name: Instalar cliente MariaDB
+  dnf:
+    name: mariadb
+    state: present

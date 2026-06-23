@@ -1,0 +1,12 @@
+[Unit]
+Description=notes
+After=network.target
+
+[Service]
+User=app
+WorkingDirectory=/opt/notes
+ExecStart=/usr/bin/java -jar -Djava.awt.headless=true -Djava.security.egd=file:/dev/./urandom {{ app_jar.stdout }}
+SyslogIdentifier=notes
+
+[Install]
+WantedBy=multi-user.target
