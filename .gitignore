@@ -1,0 +1,4 @@
+.vagrant/
+*_key
+*.pem
+*.key
